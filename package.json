@@ -1,0 +1,53 @@
+{
+  "name": "@hyqf98/easy_jar_mcp_server",
+  "version": "1.0.0",
+  "description": "MCP Server for analyzing JAR/ZIP/WAR/EAR archives, decompiling Java class files, and remote SSH inspection",
+  "type": "module",
+  "bin": {
+    "easy_jar_mcp_server": "dist/index.js"
+  },
+  "scripts": {
+    "prebuild": "bash scripts/download-cfr.sh",
+    "build": "rm -rf dist && esbuild 'src/**/*.ts' --outdir=dist --platform=node --format=esm --packages=external && (head -1 dist/index.js | grep -q '#!' || sed -i '' '1s/^/#!\\/usr\\/bin\\/env node\\n/' dist/index.js)",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "jar",
+    "zip",
+    "war",
+    "ear",
+    "decompile",
+    "java",
+    "cfr",
+    "ssh",
+    "class"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "lib"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "adm-zip": "^0.5.17",
+    "ssh2": "^1.17.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.10.0",
+    "@types/ssh2": "^1.15.0",
+    "esbuild": "^0.24.0",
+    "tsx": "4.21.0",
+    "typescript": "^5.7.2"
+  }
+}

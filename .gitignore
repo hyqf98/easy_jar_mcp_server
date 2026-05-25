@@ -1,0 +1,5 @@
+node_modules/
+dist/
+lib/cfr-*.jar
+*.tsbuildinfo
+.DS_Store
