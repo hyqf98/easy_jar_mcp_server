@@ -75,35 +75,25 @@
 }
 ```
 
+### Claude Code
+
+```bash
+claude mcp add jar -- npx -y @hyqf98/easy_jar_mcp_server
+```
+
 ### Codex CLI
 
 ```bash
-codex --mcp-config '{
-  "mcpServers": {
-    "jar": {
-      "command": "npx",
-      "args": ["-y", "@hyqf98/easy_jar_mcp_server"]
-    }
-  }
-}'
+codex mcp add jar -- npx -y @hyqf98/easy_jar_mcp_server
 ```
 
 ### OpenCode
 
-编辑 `~/.opencode/config.json` 或项目目录 `.opencode.json`：
-
-```json
-{
-  "mcpServers": {
-    "jar": {
-      "command": "npx",
-      "args": ["-y", "@hyqf98/easy_jar_mcp_server"]
-    }
-  }
-}
+```bash
+opencode mcp add jar -- npx -y @hyqf98/easy_jar_mcp_server
 ```
 
-> **本地开发**：将 `"command": "npx"` + `"args"` 替换为 `"command": "node", "args": ["/path/to/easy_jar_mcp_server/dist/index.js"]`
+> **本地开发**：将命令替换为 `node /path/to/easy_jar_mcp_server/dist/index.js`
 
 ## 使用示例
 
